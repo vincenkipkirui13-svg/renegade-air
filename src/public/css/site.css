@@ -2084,3 +2084,12 @@ body:has(.site-header){padding-top:101px!important}
 .festive-photo-wide{width:100%;height:clamp(320px,46vw,660px);overflow:hidden;background:linear-gradient(135deg,#071a30,#12395a 55%,#071a30)}
 .festive-photo-wide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:640px){.festive-photo-section{margin:24px 0}.festive-photo-wide{height:clamp(280px,78vw,430px)}}
+
+
+/* Festive season photo: preserve the entire uploaded image without cropping. */
+.festive-photo-wide{height:auto!important;min-height:0!important;overflow:visible!important;background:transparent!important;display:flex!important;justify-content:center!important;align-items:center!important}
+.festive-photo-wide img{width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+/* Temporary Christmas and New Year moving message. */
+.brand-marquee-wide.festive-season-ticker{background:linear-gradient(90deg,#092b57,#145c78 48%,#6b1747)!important;border-top:1px solid rgba(255,220,120,.75)!important;border-bottom:1px solid rgba(255,220,120,.75)!important}
+.brand-marquee-wide.festive-season-ticker .brand-marquee-track>span{color:#ffe08a!important;font-weight:800!important;text-shadow:0 1px 8px rgba(255,255,255,.2)!important;letter-spacing:.065em!important}
+@media(max-width:720px){.brand-marquee-wide.festive-season-ticker .brand-marquee-track>span{font-size:10px!important}}
