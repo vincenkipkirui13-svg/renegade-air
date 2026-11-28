@@ -124,10 +124,37 @@ function load(){
   } catch { return structuredClone(defaultData); }
 }
 let data = load();
+let siteDataLoaded = false;
+let siteDataLoadPromise = null;
+const SITE_DATA_BLOB = 'renegade-air/site-data.json';
+async function ensureSiteData(){
+  if(siteDataLoaded) return;
+  if(!siteDataLoadPromise) siteDataLoadPromise = (async()=>{
+    if(process.env.VERCEL && process.env.BLOB_READ_WRITE_TOKEN){
+      try {
+        const saved = await readPrivateBlob(SITE_DATA_BLOB);
+        if(saved && typeof saved==='object'){
+          data = {...structuredClone(defaultData),...saved,settings:{...defaultData.settings,...(saved.settings||{})}};
+        } else {
+          // Recover the festive photo uploaded before durable settings storage was added.
+          data.settings.festiveImage = '/uploads/1795849887196-e6c245f3.png';
+          await persistSiteData();
+        }
+      } catch(err) { console.error('Unable to load persistent site settings',err.message); }
+    }
+    siteDataLoaded = true;
+  })();
+  await siteDataLoadPromise;
+}
 function save(){
   const tmp = `${DB_FILE}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data,null,2));
   fs.renameSync(tmp, DB_FILE);
+}
+async function persistSiteData(){
+  if(process.env.VERCEL && process.env.BLOB_READ_WRITE_TOKEN){
+    await put(SITE_DATA_BLOB,JSON.stringify(data),{access:'private',addRandomSuffix:false,allowOverwrite:true,contentType:'application/json'});
+  }
 }
 if(!fs.existsSync(DB_FILE)) save();
 
@@ -192,6 +219,7 @@ async function mergeUpload(obj,key,old=''){if(!obj[key])return old;const next=aw
 
 const handler=async(req,res)=>{
   try{
+    await ensureSiteData();
     const parsedUrl=url.parse(req.url,true);
     const p=parsedUrl.query.__route || parsedUrl.pathname;
     if(req.method==='GET' && p.startsWith('/uploads/')){const file=path.basename(p);const types={'.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.svg':'image/svg+xml'};if(process.env.VERCEL&&process.env.BLOB_READ_WRITE_TOKEN){const stored=await get(`renegade-air/uploads/${file}`,{access:'private',useCache:false});if(!stored||stored.statusCode!==200)return send(res,404,'Not found');const imageBytes=Buffer.from(await new Response(stored.stream).arrayBuffer());return send(res,200,imageBytes,stored.blob.contentType||types[path.extname(file).toLowerCase()]||'application/octet-stream',{'Cache-Control':'private, max-age=300'});}const fp=path.join(UPLOAD_DIR,file);if(fs.existsSync(fp)){return send(res,200,fs.readFileSync(fp),types[path.extname(fp).toLowerCase()]||'application/octet-stream')}return send(res,404,'Not found')}
@@ -206,16 +234,16 @@ const handler=async(req,res)=>{
     if(p.startsWith('/admin')){if(!isAdmin(req)) return redirect(res,'/admin/login');
       if(req.method==='GET'&&p==='/admin'){await refreshBookings();return send(res,200,dashboard());}
       if(req.method==='GET'&&p==='/admin/settings')return send(res,200,formPage('settings'));
-      if(req.method==='POST'&&p==='/admin/settings'){const b=await body(req);const s=data.settings;for(const k of ['companyName','tagline','phone','whatsapp','email','address','heroTitle','heroText','aboutTitle','aboutText','reviewCount'])if(b[k]!==undefined)s[k]=String(b[k]);for(const k of ['showFleet','showGallery','showReviews'])s[k]=b[k]==='1'||b[k]===true;s.logo=await mergeUpload(b,'logo',s.logo);s.heroImage=await mergeUpload(b,'heroImage',s.heroImage);s.favicon=await mergeUpload(b,'favicon',s.favicon);s.festiveImage=await mergeUpload(b,'festiveImage',s.festiveImage);s.reviewCountIsDemo=false;save();return send(res,200,JSON.stringify({ok:true}),'application/json');}
+      if(req.method==='POST'&&p==='/admin/settings'){const b=await body(req);const s=data.settings;for(const k of ['companyName','tagline','phone','whatsapp','email','address','heroTitle','heroText','aboutTitle','aboutText','reviewCount'])if(b[k]!==undefined)s[k]=String(b[k]);for(const k of ['showFleet','showGallery','showReviews'])s[k]=b[k]==='1'||b[k]===true;s.logo=await mergeUpload(b,'logo',s.logo);s.heroImage=await mergeUpload(b,'heroImage',s.heroImage);s.favicon=await mergeUpload(b,'favicon',s.favicon);s.festiveImage=await mergeUpload(b,'festiveImage',s.festiveImage);s.reviewCountIsDemo=false;save();await persistSiteData();return send(res,200,JSON.stringify({ok:true}),'application/json');}
       if(req.method==='GET'&&p==='/admin/destinations')return send(res,200,formPage('destinations'));
       if(req.method==='GET'&&p==='/admin/gallery')return send(res,200,formPage('gallery'));
       if(req.method==='GET'&&p==='/admin/fleet')return send(res,200,formPage('fleet'));
       if(req.method==='GET'&&p==='/admin/reviews')return send(res,200,formPage('reviews'));
       if(req.method==='GET'&&p==='/admin/inquiries'){await refreshBookings();return send(res,200,inquiryPage());}
       const em=p.match(/^\/admin\/entity\/(destination|gallery|fleet|review)(?:\/(\d+))?$/);
-      if(em&&req.method==='POST'){const b=await body(req);const type=em[1],id=em[2]?Number(em[2]):0;const collection={destination:'destinations',gallery:'gallery',fleet:'fleet',review:'reviews'}[type];if(!id){const item={id:Date.now()+Math.floor(Math.random()*1000),active:true};if(type==='destination'){item.name=String(b.name||'').trim();item.fare=Number(b.fare)||0;item.description=String(b.description||'').trim();item.image=await decodeUpload(b.image||'');item.sort=data.destinations.length}else if(type==='gallery'){item.title=String(b.title||'').trim();item.category=String(b.category||'General').trim();item.description=String(b.description||'').trim();item.image=await decodeUpload(b.image||'')}else if(type==='fleet'){item.name=String(b.name||'').trim();item.description=String(b.description||'').trim();item.image=await decodeUpload(b.image||'')}else{item.name=String(b.name||'').trim();item.note=String(b.note||'').trim();item.rating=Math.min(5,Math.max(1,Number(b.rating)||5));item.image=await decodeUpload(b.image||'');item.isDemo=false}if(!item.name && type!=='gallery')return send(res,400,'Required information is missing: name.','text/plain');if(type==='gallery'&&!item.title)return send(res,400,'Required information is missing: title.','text/plain');if(type==='gallery'&&!item.image)return send(res,400,'Required information is missing: image.','text/plain');data[collection].push(item);save();return send(res,200,JSON.stringify({ok:true}),'application/json');}
-        const idx=data[collection].findIndex(x=>x.id===id);if(idx<0)return send(res,404,'Not found');const item=data[collection][idx];if(type==='destination'){item.name=String(b.name||item.name).trim();item.fare=Number(b.fare)||0;item.description=String(b.description||'').trim();item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image)}else if(type==='gallery'){item.title=String(b.title||item.title).trim();item.category=String(b.category||'General').trim();item.description=String(b.description||'').trim();item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image)}else if(type==='fleet'){item.name=String(b.name||item.name).trim();item.description=String(b.description||'').trim();item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image)}else{item.name=String(b.name||item.name).trim();item.note=String(b.note||item.note).trim();item.rating=Math.min(5,Math.max(1,Number(b.rating)||5));item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image);item.isDemo=false}save();return send(res,200,JSON.stringify({ok:true}),'application/json');}
-      if(em&&req.method==='DELETE'){const collection={destination:'destinations',gallery:'gallery',fleet:'fleet',review:'reviews'}[em[1]],id=Number(em[2]);const idx=data[collection].findIndex(x=>x.id===id);if(idx<0)return send(res,404,'Not found');await removeFile(data[collection][idx].image);data[collection].splice(idx,1);save();return send(res,200,JSON.stringify({ok:true}),'application/json');}
+      if(em&&req.method==='POST'){const b=await body(req);const type=em[1],id=em[2]?Number(em[2]):0;const collection={destination:'destinations',gallery:'gallery',fleet:'fleet',review:'reviews'}[type];if(!id){const item={id:Date.now()+Math.floor(Math.random()*1000),active:true};if(type==='destination'){item.name=String(b.name||'').trim();item.fare=Number(b.fare)||0;item.description=String(b.description||'').trim();item.image=await decodeUpload(b.image||'');item.sort=data.destinations.length}else if(type==='gallery'){item.title=String(b.title||'').trim();item.category=String(b.category||'General').trim();item.description=String(b.description||'').trim();item.image=await decodeUpload(b.image||'')}else if(type==='fleet'){item.name=String(b.name||'').trim();item.description=String(b.description||'').trim();item.image=await decodeUpload(b.image||'')}else{item.name=String(b.name||'').trim();item.note=String(b.note||'').trim();item.rating=Math.min(5,Math.max(1,Number(b.rating)||5));item.image=await decodeUpload(b.image||'');item.isDemo=false}if(!item.name && type!=='gallery')return send(res,400,'Required information is missing: name.','text/plain');if(type==='gallery'&&!item.title)return send(res,400,'Required information is missing: title.','text/plain');if(type==='gallery'&&!item.image)return send(res,400,'Required information is missing: image.','text/plain');data[collection].push(item);save();await persistSiteData();return send(res,200,JSON.stringify({ok:true}),'application/json');}
+        const idx=data[collection].findIndex(x=>x.id===id);if(idx<0)return send(res,404,'Not found');const item=data[collection][idx];if(type==='destination'){item.name=String(b.name||item.name).trim();item.fare=Number(b.fare)||0;item.description=String(b.description||'').trim();item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image)}else if(type==='gallery'){item.title=String(b.title||item.title).trim();item.category=String(b.category||'General').trim();item.description=String(b.description||'').trim();item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image)}else if(type==='fleet'){item.name=String(b.name||item.name).trim();item.description=String(b.description||'').trim();item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image)}else{item.name=String(b.name||item.name).trim();item.note=String(b.note||item.note).trim();item.rating=Math.min(5,Math.max(1,Number(b.rating)||5));item.active=b.active==='1';item.image=await mergeUpload(b,'image',item.image);item.isDemo=false}save();await persistSiteData();return send(res,200,JSON.stringify({ok:true}),'application/json');}
+      if(em&&req.method==='DELETE'){const collection={destination:'destinations',gallery:'gallery',fleet:'fleet',review:'reviews'}[em[1]],id=Number(em[2]);const idx=data[collection].findIndex(x=>x.id===id);if(idx<0)return send(res,404,'Not found');await removeFile(data[collection][idx].image);data[collection].splice(idx,1);save();await persistSiteData();return send(res,200,JSON.stringify({ok:true}),'application/json');}
       const im=p.match(/^\/admin\/inquiries\/(\d+)$/);if(im&&req.method==='POST'){const b=await body(req);if(!['New','Contacted','Confirmed','Completed','Cancelled'].includes(b.status))return send(res,400,'Invalid booking status');const ok=await updateBookingStatus(Number(im[1]),b.status);if(!ok)return send(res,404,'Not found');return send(res,200,JSON.stringify({ok:true}),'application/json');}
     }
     return send(res,404,'Page not found','text/plain');
