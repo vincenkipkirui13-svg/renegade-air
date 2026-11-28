@@ -1957,3 +1957,10 @@ body:has(.site-header){padding-top:101px!important}
 @media(max-width:720px){
   #flight-booking .booking-status{font-size:.84rem;padding:13px}
 }
+
+
+/* Full-width festive season photograph */
+.festive-photo-section{width:100%;padding:0;margin:clamp(28px,4vw,56px) 0;position:relative}
+.festive-photo-wide{width:100%;height:clamp(320px,46vw,660px);overflow:hidden;background:linear-gradient(135deg,#071a30,#12395a 55%,#071a30)}
+.festive-photo-wide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:640px){.festive-photo-section{margin:24px 0}.festive-photo-wide{height:clamp(280px,78vw,430px)}}
