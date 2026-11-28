@@ -2093,3 +2093,9 @@ body:has(.site-header){padding-top:101px!important}
 .brand-marquee-wide.festive-season-ticker{background:linear-gradient(90deg,#092b57,#145c78 48%,#6b1747)!important;border-top:1px solid rgba(255,220,120,.75)!important;border-bottom:1px solid rgba(255,220,120,.75)!important}
 .brand-marquee-wide.festive-season-ticker .brand-marquee-track>span{color:#ffe08a!important;font-weight:800!important;text-shadow:0 1px 8px rgba(255,255,255,.2)!important;letter-spacing:.065em!important}
 @media(max-width:720px){.brand-marquee-wide.festive-season-ticker .brand-marquee-track>span{font-size:10px!important}}
+
+
+/* FINAL FIX: render the uploaded festive image at its intrinsic aspect ratio. */
+.festive-photo-section{display:block!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;clip-path:none!important}
+.festive-photo-wide{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;clip-path:none!important;aspect-ratio:auto!important;padding:0!important;margin:0!important;background:transparent!important}
+.festive-photo-wide img{position:static!important;display:block!important;inset:auto!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:unset!important;object-position:center!important;transform:none!important;clip-path:none!important;border-radius:0!important}
