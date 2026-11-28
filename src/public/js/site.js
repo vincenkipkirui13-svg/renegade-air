@@ -33,7 +33,7 @@ if(seatPicker){
     button.textContent=seat;button.dataset.seat=seat;
     button.disabled=!chosen&&selectedSeats.length>=count;
     button.setAttribute('aria-pressed',String(chosen));
-    button.setAttribute('aria-label','Seat '+seat+(chosen?', selected':', available'));
+    button.setAttribute('aria-label','Seat '+seat+(chosen?', selected preference':', preference only; availability not verified'));
     button.addEventListener('click',event=>{
      event.preventDefault();
      const index=selectedSeats.indexOf(seat);
@@ -48,7 +48,7 @@ if(seatPicker){
   }
   if(seatSummary){
    const parsed=parseSeatEntry();
-   const message=!parsed.valid&&parsed.hasText?'Enter valid seat codes (1A–12D), separated by commas.':'Selected: '+(selectedSeats.length?selectedSeats.join(', '):'none yet')+' ('+selectedSeats.length+' of '+count+')';
+   const message=!parsed.valid&&parsed.hasText?'Enter valid seat codes (1A–12D), separated by commas.':'Preferences selected: '+(selectedSeats.length?selectedSeats.join(', '):'none yet')+' ('+selectedSeats.length+' of '+count+')';
    seatSummary.textContent=message;
    seatSummary.classList.toggle('is-invalid',!parsed.valid&&parsed.hasText);
   }
