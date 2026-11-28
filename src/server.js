@@ -160,44 +160,14 @@ function home(){const s=data.settings;const dest=data.destinations.filter(x=>x.a
   <div class="festive-spark festive-spark-one" aria-hidden="true">✦</div>
   <div class="festive-spark festive-spark-two" aria-hidden="true">❄</div>
   <div class="container festive-greetings-inner">
-    <div class="festive-art" aria-hidden="true">
-      <span class="festive-art-orbit"></span>
-      <svg viewBox="0 0 420 300" role="img" aria-label="Illustration of Father Christmas celebrating beside an aeroplane">
-        <defs>
-          <linearGradient id="santa-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#c91f3b"/></linearGradient>
-          <linearGradient id="santa-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62d5ff"/><stop offset="1" stop-color="#1676c8"/></linearGradient>
-        </defs>
-        <circle cx="207" cy="148" r="125" fill="#ffffff" opacity=".09"/>
-        <path d="M28 211c78-31 145-28 224-2 49 16 89 15 137-2" fill="none" stroke="#9ce6ff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-        <g transform="translate(224 50) rotate(-9 90 45)">
-          <path d="M8 53c36-5 73-16 111-34 9-4 15-3 11 5l-15 22 51 5c8 1 8 7 0 9l-52 10 13 22c4 7-2 10-10 6L8 64c-8-3-8-8 0-11z" fill="url(#santa-blue)" stroke="#dff7ff" stroke-width="3"/>
-          <path d="M91 36l17-35 15 1-8 43M89 70l21 34 15-2-11-40" fill="#dff7ff" stroke="#dff7ff" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M32 54l-3 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(70 40)">
-          <path d="M65 97c-34 0-56 25-56 61v60h124v-60c0-36-25-61-68-61z" fill="url(#santa-red)" stroke="#fff" stroke-width="5"/>
-          <path d="M30 135h69v83H30z" fill="#f6f8fb"/>
-          <path d="M60 137v81" stroke="#c91f3b" stroke-width="5"/>
-          <circle cx="61" cy="157" r="7" fill="#f0b82e"/><circle cx="61" cy="188" r="7" fill="#f0b82e"/>
-          <path d="M28 111c-4-29 9-51 34-55 24-4 43 13 44 39l-4 32c-5 24-22 41-40 41-22 0-35-20-34-57z" fill="#f3c49c"/>
-          <path d="M25 116c-7-19 1-43 18-52 13-8 31-8 45 0 14 8 20 23 19 42-10-10-18-18-25-30-13 17-33 28-57 31z" fill="url(#santa-red)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-          <path d="M27 57c13-27 37-36 63-24 9 4 18 12 23 22-24-8-46-5-66 11z" fill="#fff"/>
-          <circle cx="110" cy="31" r="13" fill="#fff"/>
-          <path d="M25 111c-1 34 13 70 36 77 22 7 46-12 51-45-18 13-34 17-51 13-15-4-27-19-36-45z" fill="#fff" stroke="#e8edf3" stroke-width="3"/>
-          <path d="M44 105h11M76 105h11" stroke="#442b2b" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="51" cy="104" r="3" fill="#1c2737"/><circle cx="83" cy="104" r="3" fill="#1c2737"/>
-          <path d="M59 119q8 8 16 0" fill="none" stroke="#9d4a3d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M4 154c-12 7-18 21-12 33 7 12 23 13 35 3l15-17M119 156c13 5 21 18 17 31-4 13-20 17-33 9l-17-14" fill="none" stroke="#c91f3b" stroke-width="17" stroke-linecap="round"/>
-          <path d="M-6 185l20-10M104 183l18 9" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-        </g>
-        <g transform="translate(285 206)">
-          <rect x="0" y="15" width="48" height="38" rx="5" fill="#d82f45"/><path d="M24 15v38M0 28h48" stroke="#ffe18a" stroke-width="6"/>
-          <path d="M24 15c-18-2-22-19-9-19 8 0 9 10 9 19zm0 0c18-2 22-19 9-19-8 0-9 10-9 19z" fill="none" stroke="#ffe18a" stroke-width="5"/>
-          <rect x="51" y="29" width="38" height="25" rx="4" fill="#17875e"/><path d="M70 29v25M51 39h38" stroke="#fff" stroke-width="5"/>
-        </g>
-        <path d="M42 35l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM354 133l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffe18a"/>
-        <circle cx="193" cy="32" r="4" fill="#fff"/><circle cx="390" cy="66" r="4" fill="#fff"/><circle cx="28" cy="126" r="4" fill="#fff"/>
-      </svg>
+    <div class="festive-photo-frame">
+      <img class="festive-photo" src="/images/renegade-christmas-banner.jpg" alt="Renegade Air Christmas and New Year greeting" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <div class="festive-photo-placeholder" hidden>
+        <span class="festive-photo-placeholder-icon" aria-hidden="true">✈</span>
+        <strong>Renegade Air festive photo</strong>
+        <span>Upload your Christmas and New Year photograph here</span>
+        <small>File name: renegade-christmas-banner.jpg</small>
+      </div>
       <span class="festive-art-caption">SEASON'S GREETINGS ✦</span>
     </div>
     <div class="festive-greetings-copy">
