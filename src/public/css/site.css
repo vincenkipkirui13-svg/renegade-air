@@ -2033,3 +2033,33 @@ body:has(.site-header){padding-top:101px!important}
 .seat-entry-help{display:block;margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.55}
 .seat-selected-summary.is-invalid{color:#b42318}
 .seat-button.is-selected{background:#087ed0!important;border-color:#087ed0!important;color:#fff!important;box-shadow:0 2px 0 #0666aa!important}
+
+
+/* Christmas & New Year greeting */
+.festive-greetings{position:relative;isolation:isolate;overflow:hidden;padding:54px 0 58px;background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.16),transparent 23%),radial-gradient(circle at 85% 80%,rgba(255,207,111,.16),transparent 24%),linear-gradient(118deg,#092c27 0%,#0d493c 48%,#123c57 100%);border-top:1px solid rgba(255,255,255,.12);border-bottom:4px solid #e9bd62;color:#fff}
+.festive-greetings:before,.festive-greetings:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.festive-greetings:before{width:380px;height:380px;right:-110px;top:-240px}
+.festive-greetings:after{width:280px;height:280px;left:-150px;bottom:-210px}
+.festive-greetings-inner{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;max-width:1080px}
+.festive-art{position:relative;min-width:0;min-height:285px;display:grid;place-items:center}
+.festive-art svg{position:relative;z-index:1;width:min(100%,420px);height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22))}
+.festive-art-orbit{position:absolute;width:250px;height:250px;border:1px dashed rgba(255,255,255,.26);border-radius:50%;animation:festive-orbit 32s linear infinite}
+.festive-art-caption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.68rem;letter-spacing:.2em;font-weight:900;color:#ffe3a0}
+.festive-greetings-copy{max-width:590px}
+.festive-kicker{display:inline-flex;align-items:center;gap:9px;color:#ffdf91;font-size:.68rem;letter-spacing:.16em;font-weight:900}
+.festive-greetings-copy h2{margin:12px 0 15px;color:#fff;font-size:clamp(2.2rem,4.7vw,3.8rem);line-height:1.02;letter-spacing:-.055em}
+.festive-greetings-copy h2 span{color:#ffd77c}
+.festive-greetings-copy p{max-width:570px;margin:0;color:rgba(255,255,255,.84);font-size:.98rem;line-height:1.85}
+.festive-signoff{display:flex;align-items:center;gap:12px;margin-top:22px}
+.festive-signoff-star{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#ffdf91;font-size:1.2rem}
+.festive-signoff strong,.festive-signoff small{display:block}
+.festive-signoff strong{font-size:.82rem;color:#fff}
+.festive-signoff small{font-size:.8rem;color:#ffdf91}
+.festive-book-link{display:inline-flex;align-items:center;gap:10px;margin-top:22px;color:#ffe4a2;text-decoration:none;font-weight:850;font-size:.82rem;border-bottom:1px solid rgba(255,228,162,.5);padding-bottom:5px}
+.festive-book-link:hover{color:#fff;border-color:#fff}
+.festive-spark{position:absolute;color:rgba(255,226,160,.75);pointer-events:none}
+.festive-spark-one{top:17%;right:9%;font-size:1.6rem}
+.festive-spark-two{bottom:16%;left:8%;font-size:1.8rem}
+@keyframes festive-orbit{to{transform:rotate(360deg)}}
+@media(max-width:760px){.festive-greetings{padding:36px 0 42px}.festive-greetings-inner{grid-template-columns:1fr;gap:20px}.festive-art{min-height:205px;order:0}.festive-art svg{width:min(90%,330px)}.festive-art-orbit{width:190px;height:190px}.festive-art-caption{bottom:-2px;font-size:.58rem}.festive-greetings-copy{text-align:center;margin:auto}.festive-kicker{justify-content:center;font-size:.58rem;letter-spacing:.11em}.festive-greetings-copy h2{font-size:clamp(2rem,9vw,2.8rem);margin:10px 0 12px}.festive-greetings-copy p{font-size:.86rem;line-height:1.7}.festive-signoff{justify-content:center;margin-top:17px}.festive-book-link{margin-top:17px}.festive-spark-one{top:5%;right:5%}.festive-spark-two{bottom:7%;left:4%}}
+@media(prefers-reduced-motion:reduce){.festive-art-orbit{animation:none}}
